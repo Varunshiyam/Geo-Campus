@@ -4,7 +4,7 @@ import "leaflet/dist/leaflet.css";
 import "./MapPage.css";
 import { nodes, locationData } from "./data";
 import { useNavigate, useLocation } from "react-router-dom";
-import { FaHome, FaThLarge, FaCompass, FaBuilding, FaSearch, FaPlus, FaMinus, FaLocationArrow } from "react-icons/fa";
+import { FaHome, FaThLarge, FaCompass, FaBuilding, FaSearch, FaPlus, FaMinus, FaLocationArrow, FaShieldAlt } from "react-icons/fa";
 import { formatRoomLocation } from "./utils/roomUtils";
 import FeedbackReminder from "./components/FeedbackReminder";
 import { useSearchPlaceholder } from "./hooks/useSearchPlaceholder";
@@ -37,7 +37,7 @@ const getLocationImage = (loc) => {
   if (id === 'Auditorium') return '/Map_Icons/Auditorium.png';
   if (id === 'OpenAuditorium') return '/Map_Icons/Open-Auditorium.png';
   if (id === 'TurfGround') return '/Map_Icons/FootBallCourt.png';
-  if (id === 'Kabbadi Ground') return '/Map_Icons/KabbadiCourt.png';
+  if (id === 'KabaddaiGround') return '/Map_Icons/KabbadiCourt.png';
   if (id === 'TennisCourt') return '/Map_Icons/TennisCourt.png';
   if (cat === 'hostel' || id.toLowerCase().includes('hostel')) return '/Map_Icons/Hostel.png';
   if (id === 'Entrance' || id === 'Exit') return '/Map_Icons/Gate.png';
@@ -67,9 +67,17 @@ export default function MapPage() {
   const [loading, setLoading] = useState(!isInitialized);
   const [locationError, setLocationError] = useState(null);
   const [networkStatus, setNetworkStatus] = useState('online');
+  const [dataVersion, setDataVersion] = useState(0);
 
   const navigate = useNavigate();
   const location = useLocation();
+
+  // Listen to dynamic campus data edits (from Admin Portal)
+  useEffect(() => {
+    const handleDataUpdated = () => setDataVersion((v) => v + 1);
+    window.addEventListener('kce_campus_data_updated', handleDataUpdated);
+    return () => window.removeEventListener('kce_campus_data_updated', handleDataUpdated);
+  }, []);
 
   // Custom Navigation hooks
   const { heading, permissionStatus, requestPermission } = useCompassHeading();
@@ -518,7 +526,7 @@ export default function MapPage() {
       if (a.type === 'indoor' && b.type === 'destination') return 1;
       return a.name.localeCompare(b.name);
     });
-  }, [search]);
+  }, [search, dataVersion]);
 
 
 
@@ -543,6 +551,21 @@ export default function MapPage() {
 
       {/* FIXED HEADER SECTION */}
       <div className="fixed-header-section">
+        <div className="home-top-branding-bar">
+          <div className="home-brand-info">
+            <span className="brand-status-dot"></span>
+            <span className="brand-name">KCE SMART CAMPUS</span>
+          </div>
+          <button
+            className="home-admin-portal-btn"
+            onClick={() => navigate('/admin')}
+            title="Open Admin Management Studio"
+          >
+            <FaShieldAlt className="admin-btn-icon" />
+            <span>Admin</span>
+          </button>
+        </div>
+
         <div className="search-bar">
           <FaSearch className="search-icon" />
           <input

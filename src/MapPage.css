@@ -18,18 +18,81 @@
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
 
+  --top-branding-height: 42px;
   --search-bar-height: 48px;
   --chips-section-height: 52px;
-  --header-height: calc(var(--search-bar-height) + var(--chips-section-height));
+  --header-height: calc(var(--top-branding-height) + var(--search-bar-height) + var(--chips-section-height));
   --navbar-height: 60px;
 }
 
 @media (max-width: 640px) {
   :root {
+    --top-branding-height: 38px;
     --search-bar-height: 44px;
     --chips-section-height: 48px;
-    --header-height: calc(var(--search-bar-height) + var(--chips-section-height));
+    --header-height: calc(var(--top-branding-height) + var(--search-bar-height) + var(--chips-section-height));
   }
+}
+
+/* ================= TOP BRANDING & ADMIN BAR ================= */
+.home-top-branding-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px 4px 16px;
+  background: #09090b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  height: var(--top-branding-height);
+  box-sizing: border-box;
+}
+
+.home-brand-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.brand-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #a1a1aa;
+}
+
+.home-admin-portal-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: #14141c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  color: #f4f4f5;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.home-admin-portal-btn:hover {
+  background: #1f1f2a;
+  border-color: #38bdf8;
+  color: #38bdf8;
+  transform: translateY(-1px);
+}
+
+.home-admin-portal-btn .admin-btn-icon {
+  font-size: 0.8rem;
+  color: #38bdf8;
 }
 
 /* ================= TOP HEADER ================= */

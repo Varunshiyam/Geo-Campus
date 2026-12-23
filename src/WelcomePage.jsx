@@ -124,6 +124,9 @@ export default function WelcomePage() {
         {/* Welcome Footer / Admin portal quick link */}
         <motion.div className="welcome-footer" variants={itemVariants}>
           <p>© 2026 Karpagam College of Engineering. All rights reserved.</p>
+          <button className="welcome-admin-btn" onClick={() => navigate("/admin")}>
+            🔐 Admin Studio Portal
+          </button>
         </motion.div>
       </motion.div>
     </div>

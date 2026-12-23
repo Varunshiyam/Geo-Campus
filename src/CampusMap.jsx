@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { nodes, adjacency, locationData } from "./data";
+import { nodes, adjacency, locationData, getEntranceNode } from "./data";
 import { useMap } from "./components/MapProvider";
 import "./Map.css";
 
@@ -80,29 +80,96 @@ const buildGraph = (localNodes, localAdj) => {
   return g;
 };
 
-const astar = (g, start, end) => {
-  const open = [start];
+/* Binary Min-Heap for O(log n) priority queue operations */
+class MinHeap {
+  constructor() { this._heap = []; this._indices = new Map(); }
+  _parent(i) { return (i - 1) >> 1; }
+  _left(i) { return 2 * i + 1; }
+  _right(i) { return 2 * i + 2; }
+  _swap(i, j) {
+    [this._heap[i], this._heap[j]] = [this._heap[j], this._heap[i]];
+    this._indices.set(this._heap[i].id, i);
+    this._indices.set(this._heap[j].id, j);
+  }
+  _bubbleUp(i) {
+    while (i > 0 && this._heap[i].f < this._heap[this._parent(i)].f) {
+      this._swap(i, this._parent(i));
+      i = this._parent(i);
+    }
+  }
+  _sinkDown(i) {
+    const n = this._heap.length;
+    while (true) {
+      let smallest = i;
+      const l = this._left(i), r = this._right(i);
+      if (l < n && this._heap[l].f < this._heap[smallest].f) smallest = l;
+      if (r < n && this._heap[r].f < this._heap[smallest].f) smallest = r;
+      if (smallest === i) break;
+      this._swap(i, smallest);
+      i = smallest;
+    }
+  }
+  size() { return this._heap.length; }
+  insert(id, f) {
+    if (this._indices.has(id)) {
+      const idx = this._indices.get(id);
+      if (f < this._heap[idx].f) {
+        this._heap[idx].f = f;
+        this._bubbleUp(idx);
+      }
+      return;
+    }
+    this._heap.push({ id, f });
+    this._indices.set(id, this._heap.length - 1);
+    this._bubbleUp(this._heap.length - 1);
+  }
+  extractMin() {
+    if (this._heap.length === 0) return null;
+    const min = this._heap[0];
+    this._indices.delete(min.id);
+    const last = this._heap.pop();
+    if (this._heap.length > 0) {
+      this._heap[0] = last;
+      this._indices.set(last.id, 0);
+      this._sinkDown(0);
+    }
+    return min.id;
+  }
+}
+
+/* A* with haversine heuristic and binary min-heap */
+const astar = (g, start, end, nodesMap) => {
+  const endNode = nodesMap[end];
+  const h = (nodeId) => {
+    const n = nodesMap[nodeId];
+    if (!n || !endNode) return 0;
+    return haversine(n.lat, n.lon, endNode.lat, endNode.lon);
+  };
+
+  const open = new MinHeap();
+  const gScore = { [start]: 0 };
   const prev = {};
-  const cost = { [start]: 0 };
+  const closed = new Set();
+  open.insert(start, h(start));
 
-  while (open.length) {
-    open.sort((a, b) => cost[a] - cost[b]);
-    const cur = open.shift();
-
+  while (open.size() > 0) {
+    const cur = open.extractMin();
     if (cur === end) {
       const path = [];
       for (let x = end; x; x = prev[x]) path.push(x);
       return path.reverse();
     }
+    closed.add(cur);
 
-    g[cur]?.forEach((e) => {
-      const n = cost[cur] + e.d;
-      if (cost[e.to] == null || n < cost[e.to]) {
-        cost[e.to] = n;
-        prev[e.to] = cur;
-        open.push(e.to);
+    for (const edge of (g[cur] || [])) {
+      if (closed.has(edge.to)) continue;
+      const tentative = gScore[cur] + edge.d;
+      if (gScore[edge.to] == null || tentative < gScore[edge.to]) {
+        gScore[edge.to] = tentative;
+        prev[edge.to] = cur;
+        open.insert(edge.to, tentative + h(edge.to));
       }
-    });
+    }
   }
   return [];
 };
@@ -125,7 +192,9 @@ const CampusMap = () => {
   const currentPathRef = useRef(null);
   const mapInitializedRef = useRef(false);
 
-  const isInvalid = !goal || !nodes[goal];
+  // Resolve goal to entrance node for routing; keep original goal for display
+  const routeTarget = goal ? getEntranceNode(goal) : null;
+  const isInvalid = !goal || (!nodes[goal] && !nodes[routeTarget]);
   const [loading, setLoading] = useState(!isInvalid);
   const [error, setError] = useState(isInvalid ? "Invalid destination" : null);
 
@@ -198,15 +267,25 @@ const CampusMap = () => {
     if (locationData && locationData[nodeId]) {
       return locationData[nodeId].name;
     }
-    if (nodeId.startsWith('EX')) return 'Exit Route';
+    if (nodeId.includes('Entrance')) return 'Entrance';
+    if (nodeId.startsWith('EX') || nodeId.startsWith('Ex')) return 'Exit Route';
     if (nodeId.startsWith('BH')) return 'Boys Hostel Pathway';
     if (nodeId.startsWith('AH')) return 'Academic Hall Pathway';
+    if (nodeId.startsWith('OT')) return 'Outer Path';
+    if (nodeId.startsWith('EN')) return 'Entrance Path';
+    if (nodeId.startsWith('HG') || nodeId.startsWith('Hg')) return 'Hockey Ground Path';
+    if (nodeId.startsWith('G') && /^G\d/.test(nodeId)) return 'Campus Path';
+    if (nodeId.startsWith('CL')) return 'Block C Pathway';
     if (nodeId.startsWith('C') && nodeId !== 'COE') return 'Block C Pathway';
     if (nodeId.startsWith('E') && nodeId !== 'Entrance' && nodeId !== 'Exit') return 'Block E Pathway';
     if (nodeId.startsWith('M')) return 'Block M Pathway';
-    if (nodeId.startsWith('L') && nodeId !== 'Library') return 'Library Pathway';
+    if (nodeId.startsWith('L') && nodeId !== 'Library') return 'L-Block Pathway';
     if (nodeId.startsWith('A') && nodeId !== 'Auditorium') return 'Block A Pathway';
     if (nodeId.startsWith('B')) return 'Block B Pathway';
+    if (nodeId.startsWith('FC')) return 'Food Court Pathway';
+    if (nodeId.startsWith('Ad')) return 'Auditorium Pathway';
+    if (nodeId.startsWith('R')) return 'Campus Pathway';
+    if (nodeId.startsWith('F')) return 'Campus Pathway';
     return 'the pathway';
   };
 
@@ -367,10 +446,11 @@ const CampusMap = () => {
       return; // Route is still valid
     }
 
-    // Find nearest node to user
+    // Find nearest routable node to user (skip label-only nodes with no adjacency)
     let nearest = null;
     let min = Infinity;
     for (const k in nodes) {
+      if (!adjacency[k]) continue; // Skip label-only nodes
       const d = haversine(
         user.lat,
         user.lon,
@@ -390,7 +470,7 @@ const CampusMap = () => {
     tempAdj[nearest] = [...(adjacency[nearest] || []), "User"];
 
     const tempGraph = buildGraph(tempNodes, tempAdj);
-    const path = astar(tempGraph, "User", goal);
+    const path = astar(tempGraph, "User", routeTarget, tempNodes);
 
     if (!path.length) {
       setError("No route found to destination");
@@ -536,9 +616,8 @@ const CampusMap = () => {
     if (mapInitializedRef.current) return;
     if (isInvalid) return;
 
-    if (!graphRef.current) {
-      graphRef.current = buildGraph(nodes, adjacency);
-    }
+    // Build fresh graph using active nodes and adjacency (including dynamic admin additions)
+    graphRef.current = buildGraph(nodes, adjacency);
 
     const initTimer = setTimeout(() => {
       if (!mapContainerRef.current || !map) return;
@@ -558,9 +637,10 @@ const CampusMap = () => {
         popupAnchor: [1, -34],
       });
 
+      const destCoords = nodes[goal] || nodes[routeTarget];
       destRef.current = L.marker([
-        nodes[goal].lat,
-        nodes[goal].lon,
+        destCoords.lat,
+        destCoords.lon,
       ], { icon: destIcon }).addTo(map);
 
       if (activeLocation) {

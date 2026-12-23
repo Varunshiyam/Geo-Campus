@@ -720,7 +720,7 @@ export const indoorLocationData = {
   "E104": {
     "id": "E104",
     "name": "Digital Electronics",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 0,
     "roomType": "lab",
     "category": "lab",
@@ -733,7 +733,7 @@ export const indoorLocationData = {
   "E106": {
     "id": "E106",
     "name": "Store Room",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "office",
     "category": "office",
@@ -746,7 +746,7 @@ export const indoorLocationData = {
   "E107": {
     "id": "E107",
     "name": "Power Room",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "office",
     "category": "office",
@@ -759,7 +759,7 @@ export const indoorLocationData = {
   "E204": {
     "id": "E204",
     "name": "Power Electronics and Drivers lab / Measurements and instrumentation",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 1,
     "roomType": "lab",
     "category": "lab",
@@ -772,7 +772,7 @@ export const indoorLocationData = {
   "E206": {
     "id": "E206",
     "name": "Power System Simulation Lab",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 1,
     "roomType": "lab",
     "category": "lab",
@@ -785,7 +785,7 @@ export const indoorLocationData = {
   "E209": {
     "id": "E209",
     "name": "Control Systems Lab/ Linear Integrated Circuits",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 1,
     "roomType": "lab",
     "category": "lab",
@@ -798,7 +798,7 @@ export const indoorLocationData = {
   "E210": {
     "id": "E210",
     "name": "Lab View Academy",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 1,
     "roomType": "lab",
     "category": "lab",
@@ -811,7 +811,7 @@ export const indoorLocationData = {
   "E304": {
     "id": "E304",
     "name": "ELECTRIC CIRCUITS LABORATORY",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 2,
     "roomType": "lab",
     "category": "lab",
@@ -824,7 +824,7 @@ export const indoorLocationData = {
   "E305": {
     "id": "E305",
     "name": "MICROPROCESSORS AND MICROCONTROLLERS LABORATORY",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 2,
     "roomType": "lab",
     "category": "lab",
@@ -837,7 +837,7 @@ export const indoorLocationData = {
   "E308": {
     "id": "E308",
     "name": "ELECTRONIC DEVICES AND CIRCUITS LABORATORY -I",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 2,
     "roomType": "lab",
     "category": "lab",
@@ -850,7 +850,7 @@ export const indoorLocationData = {
   "E309": {
     "id": "E309",
     "name": "PROJECT / RESEARCH LABORATORY",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 2,
     "roomType": "lab",
     "category": "lab",
@@ -863,7 +863,7 @@ export const indoorLocationData = {
   "E404": {
     "id": "E404",
     "name": "ELECTRONIC DEVICES AND CIRCUITS LABORATORY -II",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 3,
     "roomType": "lab",
     "category": "lab",
@@ -876,7 +876,7 @@ export const indoorLocationData = {
   "E407": {
     "id": "E407",
     "name": "VLSI / DSP LABORATORY",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 3,
     "roomType": "lab",
     "category": "lab",
@@ -889,7 +889,7 @@ export const indoorLocationData = {
   "E408": {
     "id": "E408",
     "name": "MICROWAVE / OPTICAL LABORATORY",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 3,
     "roomType": "lab",
     "category": "lab",
@@ -902,7 +902,7 @@ export const indoorLocationData = {
   "E409": {
     "id": "E409",
     "name": "COMMUNICATION LABORATORY",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 3,
     "roomType": "lab",
     "category": "lab",
@@ -915,7 +915,7 @@ export const indoorLocationData = {
   "E504": {
     "id": "E504",
     "name": "LIC / DIGITAL LABORATORY",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "lab",
     "category": "lab",
@@ -928,7 +928,7 @@ export const indoorLocationData = {
   "E506": {
     "id": "E506",
     "name": "NETWORKS LABORATORY",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "lab",
     "category": "lab",
@@ -941,7 +941,7 @@ export const indoorLocationData = {
   "E105": {
     "id": "E105",
     "name": "Cyber Security Faculty Room",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "faculty",
     "category": "faculty",
@@ -954,7 +954,7 @@ export const indoorLocationData = {
   "E108": {
     "id": "E108",
     "name": "Cyber Security Faculty Room E108",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "faculty",
     "category": "faculty",
@@ -967,7 +967,7 @@ export const indoorLocationData = {
   "E109": {
     "id": "E109",
     "name": "Cyber Security Faculty Room E109",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "faculty",
     "category": "faculty",
@@ -980,7 +980,7 @@ export const indoorLocationData = {
   "E211": {
     "id": "E211",
     "name": "EEE HoD Cabin",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 1,
     "roomType": "faculty",
     "category": "faculty",
@@ -993,7 +993,7 @@ export const indoorLocationData = {
   "E205": {
     "id": "E205",
     "name": "Faculty E205",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 1,
     "roomType": "faculty",
     "category": "faculty",
@@ -1006,7 +1006,7 @@ export const indoorLocationData = {
   "E208": {
     "id": "E208",
     "name": "Faculty E208",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 1,
     "roomType": "faculty",
     "category": "faculty",
@@ -1019,7 +1019,7 @@ export const indoorLocationData = {
   "E310": {
     "id": "E310",
     "name": "ECE HoD Cabin",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 2,
     "roomType": "faculty",
     "category": "faculty",
@@ -1032,7 +1032,7 @@ export const indoorLocationData = {
   "E306": {
     "id": "E306",
     "name": "ECE Faculty Room",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 2,
     "roomType": "faculty",
     "category": "faculty",
@@ -1045,7 +1045,7 @@ export const indoorLocationData = {
   "E307-B": {
     "id": "E307-B",
     "name": "ECE Faculty Room E307-B",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 2,
     "roomType": "faculty",
     "category": "faculty",
@@ -1058,7 +1058,7 @@ export const indoorLocationData = {
   "E307-C": {
     "id": "E307-C",
     "name": "ECE Faculty Room E307-C",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 2,
     "roomType": "faculty",
     "category": "faculty",
@@ -1071,7 +1071,7 @@ export const indoorLocationData = {
   "E311-B": {
     "id": "E311-B",
     "name": "ECE Faculty Room E311-B",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 2,
     "roomType": "faculty",
     "category": "faculty",
@@ -1084,7 +1084,7 @@ export const indoorLocationData = {
   "E417": {
     "id": "E417",
     "name": "Room",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 3,
     "roomType": "faculty",
     "category": "faculty",
@@ -1097,7 +1097,7 @@ export const indoorLocationData = {
   "E405": {
     "id": "E405",
     "name": "Faculty Room E405",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 3,
     "roomType": "faculty",
     "category": "faculty",
@@ -1110,7 +1110,7 @@ export const indoorLocationData = {
   "E410": {
     "id": "E410",
     "name": "Faculty Room E410",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 3,
     "roomType": "faculty",
     "category": "faculty",
@@ -1123,7 +1123,7 @@ export const indoorLocationData = {
   "E411": {
     "id": "E411",
     "name": "Faculty Room E411",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 3,
     "roomType": "faculty",
     "category": "faculty",
@@ -1136,7 +1136,7 @@ export const indoorLocationData = {
   "E412": {
     "id": "E412",
     "name": "Faculty Room E412",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 3,
     "roomType": "faculty",
     "category": "faculty",
@@ -1149,7 +1149,7 @@ export const indoorLocationData = {
   "E413": {
     "id": "E413",
     "name": "Faculty Room E413",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 3,
     "roomType": "faculty",
     "category": "faculty",
@@ -1162,7 +1162,7 @@ export const indoorLocationData = {
   "E416": {
     "id": "E416",
     "name": "Faculty Room E416",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 3,
     "roomType": "faculty",
     "category": "faculty",
@@ -1175,7 +1175,7 @@ export const indoorLocationData = {
   "E505": {
     "id": "E505",
     "name": "ETE Faculty Room",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "faculty",
     "category": "faculty",
@@ -1188,7 +1188,7 @@ export const indoorLocationData = {
   "E510": {
     "id": "E510",
     "name": "ETE Faculty Room E510",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "faculty",
     "category": "faculty",
@@ -1201,7 +1201,7 @@ export const indoorLocationData = {
   "E511": {
     "id": "E511",
     "name": "ETE Faculty Room E511",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "faculty",
     "category": "faculty",
@@ -1214,7 +1214,7 @@ export const indoorLocationData = {
   "E207": {
     "id": "E207",
     "name": "UPS Room",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 1,
     "roomType": "office",
     "category": "office",
@@ -1227,7 +1227,7 @@ export const indoorLocationData = {
   "E212": {
     "id": "E212",
     "name": "Department Library (EEE)",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 1,
     "roomType": "office",
     "category": "office",
@@ -1240,7 +1240,7 @@ export const indoorLocationData = {
   "E311-A": {
     "id": "E311-A",
     "name": "ECE Store Room",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 2,
     "roomType": "office",
     "category": "office",
@@ -1253,7 +1253,7 @@ export const indoorLocationData = {
   "E307-A": {
     "id": "E307-A",
     "name": "ECE Meeting and Counseling Room",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 2,
     "roomType": "office",
     "category": "office",
@@ -1266,7 +1266,7 @@ export const indoorLocationData = {
   "E414": {
     "id": "E414",
     "name": "ECE Department Library",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 3,
     "roomType": "office",
     "category": "office",
@@ -1279,7 +1279,7 @@ export const indoorLocationData = {
   "E406": {
     "id": "E406",
     "name": "ECE Store Room II",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 3,
     "roomType": "office",
     "category": "office",
@@ -1292,7 +1292,7 @@ export const indoorLocationData = {
   "E512": {
     "id": "E512",
     "name": "ECE Seminar Hall",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "hall",
     "category": "hall",
@@ -1305,7 +1305,7 @@ export const indoorLocationData = {
   "E101": {
     "id": "E101",
     "name": "Classroom E101",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 0,
     "roomType": "classroom",
     "category": "classroom",
@@ -1318,7 +1318,7 @@ export const indoorLocationData = {
   "E102": {
     "id": "E102",
     "name": "Classroom E102",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 0,
     "roomType": "classroom",
     "category": "classroom",
@@ -1331,7 +1331,7 @@ export const indoorLocationData = {
   "E103": {
     "id": "E103",
     "name": "Classroom E103",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 0,
     "roomType": "classroom",
     "category": "classroom",
@@ -1344,7 +1344,7 @@ export const indoorLocationData = {
   "E201": {
     "id": "E201",
     "name": "Classroom E201",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 1,
     "roomType": "classroom",
     "category": "classroom",
@@ -1357,7 +1357,7 @@ export const indoorLocationData = {
   "E202": {
     "id": "E202",
     "name": "Classroom E202",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 1,
     "roomType": "classroom",
     "category": "classroom",
@@ -1370,7 +1370,7 @@ export const indoorLocationData = {
   "E203": {
     "id": "E203",
     "name": "Classroom E203",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 1,
     "roomType": "classroom",
     "category": "classroom",
@@ -1383,7 +1383,7 @@ export const indoorLocationData = {
   "E301": {
     "id": "E301",
     "name": "Classroom E301",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 2,
     "roomType": "classroom",
     "category": "classroom",
@@ -1396,7 +1396,7 @@ export const indoorLocationData = {
   "E302": {
     "id": "E302",
     "name": "Classroom E302",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 2,
     "roomType": "classroom",
     "category": "classroom",
@@ -1409,7 +1409,7 @@ export const indoorLocationData = {
   "E303": {
     "id": "E303",
     "name": "Classroom E303",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 2,
     "roomType": "classroom",
     "category": "classroom",
@@ -1422,7 +1422,7 @@ export const indoorLocationData = {
   "E401": {
     "id": "E401",
     "name": "Classroom E401",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 3,
     "roomType": "classroom",
     "category": "classroom",
@@ -1435,7 +1435,7 @@ export const indoorLocationData = {
   "E402": {
     "id": "E402",
     "name": "Classroom E402",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 3,
     "roomType": "classroom",
     "category": "classroom",
@@ -1448,7 +1448,7 @@ export const indoorLocationData = {
   "E403": {
     "id": "E403",
     "name": "Classroom E403",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 3,
     "roomType": "classroom",
     "category": "classroom",
@@ -1461,7 +1461,7 @@ export const indoorLocationData = {
   "E415": {
     "id": "E415",
     "name": "Classroom E415",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "classroom",
     "category": "classroom",
@@ -1474,7 +1474,7 @@ export const indoorLocationData = {
   "E418": {
     "id": "E418",
     "name": "Classroom E418",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 3,
     "roomType": "classroom",
     "category": "classroom",
@@ -1487,7 +1487,7 @@ export const indoorLocationData = {
   "E501": {
     "id": "E501",
     "name": "Classroom E501",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "classroom",
     "category": "classroom",
@@ -1500,7 +1500,7 @@ export const indoorLocationData = {
   "E502": {
     "id": "E502",
     "name": "Classroom E502",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "classroom",
     "category": "classroom",
@@ -1513,7 +1513,7 @@ export const indoorLocationData = {
   "E503": {
     "id": "E503",
     "name": "Classroom E503",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "classroom",
     "category": "classroom",
@@ -1526,7 +1526,7 @@ export const indoorLocationData = {
   "E507": {
     "id": "E507",
     "name": "Classroom E507",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "classroom",
     "category": "classroom",
@@ -1539,7 +1539,7 @@ export const indoorLocationData = {
   "E508": {
     "id": "E508",
     "name": "Classroom E508",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "classroom",
     "category": "classroom",
@@ -1552,7 +1552,7 @@ export const indoorLocationData = {
   "E509": {
     "id": "E509",
     "name": "Classroom E509",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 4,
     "roomType": "classroom",
     "category": "classroom",
@@ -1565,7 +1565,7 @@ export const indoorLocationData = {
   "E601": {
     "id": "E601",
     "name": "Classroom E601",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 5,
     "roomType": "classroom",
     "category": "classroom",
@@ -1578,7 +1578,7 @@ export const indoorLocationData = {
   "E602": {
     "id": "E602",
     "name": "Classroom E602",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 5,
     "roomType": "classroom",
     "category": "classroom",
@@ -1591,7 +1591,7 @@ export const indoorLocationData = {
   "E311": {
     "id": "E311",
     "name": "Karpagam Innovation Centre",
-    "parentBuilding": "E-Block",
+    "parentBuilding": "EBlock",
     "floor": 5,
     "roomType": "cell",
     "category": "cell",

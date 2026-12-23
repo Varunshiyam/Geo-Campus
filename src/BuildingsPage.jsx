@@ -32,9 +32,16 @@ export default function BuildingsPage() {
   const [currentHour, setCurrentHour] = useState(new Date().getHours());
   const [expandedBuilding, setExpandedBuilding] = useState(null);
   const [expandedFloors, setExpandedFloors] = useState({});
+  const [dataVersion, setDataVersion] = useState(0);
 
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    const handleUpdate = () => setDataVersion((v) => v + 1);
+    window.addEventListener('kce_campus_data_updated', handleUpdate);
+    return () => window.removeEventListener('kce_campus_data_updated', handleUpdate);
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -74,7 +81,7 @@ export default function BuildingsPage() {
 
       return hasMatchingRoom;
     });
-  }, [filter, search, isOpen]);
+  }, [filter, search, isOpen, dataVersion]);
 
   // Get indoor locations for a specific building
   const getIndoorLocations = useCallback((buildingId) => {

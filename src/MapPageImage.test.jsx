@@ -30,6 +30,8 @@ vi.mock('leaflet', () => {
     };
 });
 
+vi.mock('leaflet-rotate', () => ({}));
+
 globalThis.navigator = {
     geolocation: {
         watchPosition: vi.fn(),

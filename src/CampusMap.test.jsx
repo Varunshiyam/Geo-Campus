@@ -51,6 +51,8 @@ vi.mock('leaflet', () => {
     };
 });
 
+vi.mock('leaflet-rotate', () => ({}));
+
 describe('CampusMap Component', () => {
     let watchSuccessCallback = null;
 

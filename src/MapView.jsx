@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { nodes, adjacency, locationData } from "./data";
+import { nodes, adjacency, locationData, getEntranceNode } from "./data";
 import { FaTimes } from "react-icons/fa";
 
 const MapView = () => {
@@ -68,8 +68,11 @@ const MapView = () => {
       ? destLocation.parentBuilding
       : goalDestination;
 
+    // Resolve to entrance node for routing
+    const routeTarget = getEntranceNode(actualDestId);
+
     // Validate destination exists in nodes
-    const goal = nodes[actualDestId];
+    const goal = nodes[actualDestId] || nodes[routeTarget];
     if (!goal) {
       alert("Invalid destination. Redirecting to home...");
       navigate("/");
@@ -100,11 +103,20 @@ const MapView = () => {
 
     /* ---------- A* ---------- */
     const astar = (graph, start, goal) => {
+      const goalNode = tempNodes[goal];
+      const h = (nodeId) => {
+        const n = tempNodes[nodeId];
+        if (!n || !goalNode) return 0;
+        return haversine(n.lat, n.lon, goalNode.lat, goalNode.lon);
+      };
+
       const g = {}, f = {}, came = {};
-      Object.keys(nodes).forEach(n => g[n] = f[n] = Infinity);
+      Object.keys(tempNodes).forEach(n => g[n] = f[n] = Infinity);
       g[start] = 0;
+      f[start] = h(start);
 
       const open = [start];
+      const closed = new Set();
 
       while (open.length) {
         open.sort((a, b) => f[a] - f[b]);
@@ -118,12 +130,15 @@ const MapView = () => {
           return path.reverse();
         }
 
+        closed.add(cur);
+
         (graph[cur] || []).forEach(e => {
+          if (closed.has(e.to)) return;
           const t = g[cur] + e.distance;
           if (t < g[e.to]) {
             came[e.to] = cur;
             g[e.to] = t;
-            f[e.to] = t;
+            f[e.to] = t + h(e.to);
             if (!open.includes(e.to)) open.push(e.to);
           }
         });
@@ -138,6 +153,7 @@ const MapView = () => {
 
       let nearest = null, min = Infinity;
       for (const k in nodes) {
+        if (!adjacency[k]) continue; // Skip label-only nodes
         const d = haversine(latitude, longitude, nodes[k].lat, nodes[k].lon);
         if (d < min) { min = d; nearest = k; }
       }
@@ -148,7 +164,7 @@ const MapView = () => {
       tempAdjacency[nearest] = [...(adjacency[nearest] || []), "User"];
 
       const graph = buildGraph();
-      const path = astar(graph, "User", actualDestId);
+      const path = astar(graph, "User", routeTarget);
 
       const latlngs = path.map(p => [tempNodes[p].lat, tempNodes[p].lon]);
       L.polyline(latlngs, { color: "#007AFF", weight: 5 }).addTo(map);

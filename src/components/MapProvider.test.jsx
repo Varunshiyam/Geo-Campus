@@ -27,6 +27,8 @@ vi.mock('leaflet', () => {
     };
 });
 
+vi.mock('leaflet-rotate', () => ({}));
+
 // Polyfill ResizeObserver for jsdom
 class ResizeObserverPolyfill {
     observe() {}

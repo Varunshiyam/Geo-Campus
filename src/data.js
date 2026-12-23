@@ -1,6 +1,7 @@
 import { indoorLocationData } from './indoorLocationData.js';
+import { campusDataService } from './services/campusDataService.js';
 
-export const nodes = {
+const rawNodes = {
   "EX12": { lat: 10.879920826815594, lon: 77.01838731765748 },
   "EX11": { lat: 10.879994578697115, lon: 77.01876282691957 },
   "EX10": { lat: 10.880052515981843, lon: 77.01909542083742 },
@@ -22,8 +23,6 @@ export const nodes = {
   "AH5": { lat: 10.878020383482092, lon: 77.02007979154587 },
   "AH4": { lat: 10.877853123616946, lon: 77.02010259032251 },
   "AH3": { lat: 10.877670059562497, lon: 77.02011331915857 },
-  "AH1": { lat: 10.877658204974725, lon: 77.02002078294755 },
-  "AH2": { lat: 10.877658864994375, lon: 77.01990578323603 },
   "E14": { lat: 10.877332905326387, lon: 77.02012673020363 },
   "E15": { lat: 10.877350026449127, lon: 77.02034398913383 },
   "E12": { lat: 10.877310516164393, lon: 77.020732909441 },
@@ -32,7 +31,6 @@ export const nodes = {
   "E10": { lat: 10.877525188648388, lon: 77.02086433768272 },
   "E8": { lat: 10.8776331833365, lon: 77.02104605734348 },
   "E9": { lat: 10.877679278618288, lon: 77.0211647450924 },
-  // eslint-disable-next-line no-loss-of-precision
   "E7": { lat: 10.877855757631295, lon: 77.02102661132812 },
   "E6": { lat: 10.878016432462733, lon: 77.02102795243265 },
   "AH10": { lat: 10.87818764325341, lon: 77.02103734016418 },
@@ -41,7 +39,6 @@ export const nodes = {
   "AH7": { lat: 10.87816130313816, lon: 77.02033191919328 },
   "C15": { lat: 10.878218592885837, lon: 77.02032051980495 },
   "C14": { lat: 10.878300247219826, lon: 77.02029135078193 },
-  "SnacksBox": { lat: 10.878318685292147, lon: 77.02035941183567 },
   "C13": { lat: 10.878441825245918, lon: 77.02029705047607 },
   "FirstYearHostel": { lat: 10.878406266120107, lon: 77.01888889074327 },
   "C12": { lat: 10.878502407450494, lon: 77.02038623392583 },
@@ -49,7 +46,6 @@ export const nodes = {
   "C10": { lat: 10.878707860052595, lon: 77.02048346400261 },
   "C9": { lat: 10.87883429235275, lon: 77.02056527137758 },
   "C8": { lat: 10.87885668140032, lon: 77.02064573764802 },
-  "C7": { lat: 10.878960066098141, lon: 77.02066384255886 },
   "C4": { lat: 10.878840218865497, lon: 77.02095553278924 },
   "E1": { lat: 10.878198179298844, lon: 77.02129483222963 },
   "E2": { lat: 10.878050345377154, lon: 77.02130187302829 },
@@ -60,7 +56,6 @@ export const nodes = {
   "R2": { lat: 10.878580110694848, lon: 77.0212706923485 },
   "R1": { lat: 10.878735517122832, lon: 77.02122777700426 },
   "C6": { lat: 10.878881704451489, lon: 77.02119156718256 },
-  "FC": { lat: 10.8788790704462, lon: 77.02125594019891 },
   "F1": { lat: 10.879022623700436, lon: 77.02115535736085 },
   "C5": { lat: 10.879130617846135, lon: 77.02111378312112 },
   "C3": { lat: 10.87924387995692, lon: 77.02112451195717 },
@@ -71,17 +66,11 @@ export const nodes = {
   "CL3": { lat: 10.879197784917032, lon: 77.02062696218492 },
   "CL4": { lat: 10.879209967178257, lon: 77.02074632048608 },
   "CL5": { lat: 10.879229392945142, lon: 77.0209300518036 },
-  "OpenAuditorium": { lat: 10.879324217009408, lon: 77.02072218060493 },
   "C-Lab": { lat: 10.879308413000798, lon: 77.02034130692483 },
-  "M-Block": { lat: 10.880213849643328, lon: 77.0209689438343 },
-  "E-Block": { lat: 10.877210423419633, lon: 77.0206792652607 },
-  "Auditorium": { lat: 10.878569574662913, lon: 77.02112585306169 },
   "Store": { lat: 10.878472774851959, lon: 77.02121771872045 },
-  "BoysHostel": { lat: 10.878192911276178, lon: 77.0214195549488 },
   "M6": { lat: 10.879516499047112, lon: 77.02109903097153 },
   "M4": { lat: 10.879685733477688, lon: 77.0210762321949 },
   "M3": { lat: 10.879947157681613, lon: 77.02103734016418 },
-  // eslint-disable-next-line no-loss-of-precision
   "M1": { lat: 10.880215825138446, lon: 77.02102661132812 },
   "FirstYearGround": { lat: 10.878574842678924, lon: 77.01951250433922 },
   "TennisCourt": { lat: 10.87912403283837, lon: 77.0194521546364 },
@@ -89,7 +78,6 @@ export const nodes = {
   "L1": { lat: 10.880214255451648, lon: 77.0215053856373 },
   "LBlock": { lat: 10.880360224019858, lon: 77.0215067267418 },
   "EN5": { lat: 10.880246900243678, lon: 77.02189296483995 },
-  "Library": { lat: 10.880447193400265, lon: 77.02177226543428 },
   "EN0": { lat: 10.880256571715382, lon: 77.02200964093208 },
   "EN1": { lat: 10.880304793218917, lon: 77.02233016490938 },
   "EN2": { lat: 10.880381633478317, lon: 77.02236235141756 },
@@ -108,7 +96,7 @@ export const nodes = {
   "L5": { lat: 10.879749197124072, lon: 77.02150136232378 },
   "L6": { lat: 10.87971455157038, lon: 77.02128410339357 },
   "ML4": { lat: 10.879797952066903, lon: 77.02121570706369 },
-  "A3": { lat: 10.87975680382998, lon: 77.02179104089738 },
+  "A3": { lat: 10.879761460915509, lon: 77.02180679887533 },
   "A2": { lat: 10.87979106456737, lon: 77.02207535505296 },
   "A1": { lat: 10.879948112399843, lon: 77.02205389738084 },
   "A4": { lat: 10.879889214313883, lon: 77.0225501060486 },
@@ -120,45 +108,108 @@ export const nodes = {
   "L10": { lat: 10.879248748709468, lon: 77.02125459909439 },
   "COE": { lat: 10.879195606540474, lon: 77.02125392854215 },
   "A7": { lat: 10.879248966023603, lon: 77.02167570590974 },
-  "FC1": { lat: 10.878974668699255, lon: 77.02167302370073 },
   "A8": { lat: 10.879275317594333, lon: 77.02185675501823 },
-  "ChemistryLab": { lat: 10.879214516066734, lon: 77.02186077833177 },
   "A9": { lat: 10.87929655772034, lon: 77.0220673084259 },
-  "PhysicsLab": { lat: 10.879237117346078, lon: 77.02205792069437 },
   "A10": { lat: 10.879320264491714, lon: 77.02218264341356 },
   "A11": { lat: 10.879818094129867, lon: 77.02212363481523 },
   "A13": { lat: 10.87937637937702, lon: 77.02265605330467 },
   "A14": { lat: 10.879330799739312, lon: 77.0223355293274 },
-  "SeminarHall": { lat: 10.879250785639075, lon: 77.02232748270035 },
   "A15": { lat: 10.879357138235596, lon: 77.0225501060486 },
-  "NewHall": { lat: 10.879290268231674, lon: 77.02255547046663 },
   "B1": { lat: 10.879017088561785, lon: 77.02267080545425 },
-  "BBlock": { lat: 10.879017128631368, lon: 77.02260173857213 },
   "B2": { lat: 10.878984820626428, lon: 77.02291488647462 },
   "B4": { lat: 10.878205284270726, lon: 77.0226949453354 },
-  "B3": { lat: 10.878223732456599, lon: 77.02301144599916 },
   "B6": { lat: 10.878611144096023, lon: 77.02298998832704 },
-  "GirlsHostel": { lat: 10.878047156916493, lon: 77.02298998832704 },
   "ABlock": { lat: 10.879522753382469, lon: 77.02188760042192 },
   "A17": { lat: 10.87949639894573, lon: 77.02157109975816 },
   "A18": { lat: 10.879543836930202, lon: 77.02215582132341 },
-  "FoodCourt": { lat: 10.878829567387074, lon: 77.02150404453279 },
   "BH5": { lat: 10.878443800752768, lon: 77.01926708221436 },
-  "BH6": { lat: 10.87844445925505, lon: 77.01908133924009 },
   "FirstYearGround2": { lat: 10.878581427698828, lon: 77.0192925632 },
-  "Exit": { lat: 10.879848020666246, lon: 77.01803326606752 },
   "AcademicHall2": { lat: 10.877581992038936, lon: 77.01990276575089 },
   "AcademicHall1": { lat: 10.877587236580023, lon: 77.02001944184305 },
-  "BoysHostel2": { lat: 10.87768773387326, lon: 77.02150404453279 },
   "Ragavendra": { lat: 10.878322200603058, lon: 77.02121973037721 },
-  "Cblock": { lat: 10.879030615892397, lon: 77.02061891555788 },
-  "c5": { lat: 10.879080647564965, lon: 77.02077448368074 },
   "NewPlacementCell": { lat: 10.8789647847315, lon: 77.02080130577089 },
-  "Kabbadi Ground": { lat: 10.880342287111509, lon: 77.02127873897554 },
+  "AEntrance2": { lat: 10.879736437938192, lon: 77.02183663845064 },
+  "AEntrance3": { lat: 10.87950728004814, lon: 77.02161669731142 },
+  "AEntrance1": { lat: 10.879750924925315, lon: 77.02209144830705 },
+  "AEntrance4": { lat: 10.879325534010093, lon: 77.02189832925798 },
+  "AEntrance5": { lat: 10.879557326039171, lon: 77.02211290597917 },
+  "InsidePraking": { lat: 10.879559301538642, lon: 77.02119827270509 },
+  "InsidePrakingPath": { lat: 10.879666636990347, lon: 77.02122241258623 },
+  "BasketBallCourt": { lat: 10.879905013744846, lon: 77.02087908983232 },
+  "BasketBallCourtpath": { lat: 10.879918183725724, lon: 77.02097028493883 },
+  "HG1": { lat: 10.87926495197279, lon: 77.02056527137758 },
+  "HG2": { lat: 10.879322900008722, lon: 77.02049553394318 },
+  "Hg3": { lat: 10.879486208049407, lon: 77.02044725418092 },
+  "HockeyGround": { lat: 10.87980492187114, lon: 77.0203721523285 },
+  "HockeyGroundPath": { lat: 10.87970746396182, lon: 77.02039629220964 },
+  "NewPlacementPath": { lat: 10.879025257704466, lon: 77.0207865536213 },
+  "CEntrance2": { lat: 10.878943603569043, lon: 77.02066719532014 },
+  "CEntrance1": { lat: 10.879093741800792, lon: 77.02075302600862 },
+  "CEntrance3": { lat: 10.879120081833653, lon: 77.02062159776689 },
+  "Academichall1Entrance": { lat: 10.877654255466194, lon: 77.02002346515657 },
+  "AcademicHallEntrance2": { lat: 10.877650304441987, lon: 77.01990276575089 },
+  "EBlock": { lat: 10.877097160536367, lon: 77.0206591486931 },
+  "CBlock": { lat: 10.879014721688243, lon: 77.02056258916856 },
+  "EBlockEntrance": { lat: 10.87722622753946, lon: 77.02070206403734 },
+  "BoysHostel": { lat: 10.87819982555592, lon: 77.02133975923063 },
+  "BoysHostelEntrance": { lat: 10.87819982555592, lon: 77.02133975923063 },
+  "BoysHostelCBlock": { lat: 10.877966386213046, lon: 77.02164351940156 },
+  "BoysHostelDBlock": { lat: 10.877531773691459, lon: 77.0216676592827 },
+  "BoysHostelGBlock": { lat: 10.877252567737315, lon: 77.02168107032777 },
+  "BoysHostelHBlock": { lat: 10.876920681074356, lon: 77.02168107032777 },
+  "Auditorium": { lat: 10.878424704185862, lon: 77.02090859413148 },
+  "AuditoriumEntrance": { lat: 10.878566940654864, lon: 77.0211486518383 },
+  "Ad1": { lat: 10.878674934965634, lon: 77.02119290828705 },
+  "Ad2": { lat: 10.878580110694848, lon: 77.02120363712311 },
+  "FoodCourt": { lat: 10.878798733273754, lon: 77.02150136232378 },
+  "Canteen": { lat: 10.878798733273754, lon: 77.02150136232378 },
+  "FCEntrance1": { lat: 10.878864583416712, lon: 77.02124655246736 },
+  "FCEntrance2": { lat: 10.878975211624113, lon: 77.0216676592827 },
+  "Newhall1": { lat: 10.879238611952728, lon: 77.02255278825761 },
+  "NewHall2": { lat: 10.87923070994626, lon: 77.0223355293274 },
+  "Newhall2Entrance": { lat: 10.879299193995388, lon: 77.02233821153641 },
+  "NewhallEntrance1": { lat: 10.879316315005205, lon: 77.02255278825761 },
+  "BBlock": { lat: 10.8789014594904, lon: 77.02241063117981 },
+  "BBlockEntrance": { lat: 10.87900418567165, lon: 77.02261447906496 },
+  "DBlockEntrance": { lat: 10.87923070994626, lon: 77.0215952396393 },
+  "MBlock": { lat: 10.880326452844413, lon: 77.02087372541429 },
+  "MBlockEntrance": { lat: 10.88021845913193, lon: 77.02099174261095 },
+  "G1": { lat: 10.880267188007037, lon: 77.0210185647011 },
+  "G2": { lat: 10.880368596721588, lon: 77.02102661132812 },
+  "G3": { lat: 10.880581950008407, lon: 77.02101320028306 },
+  "G4": { lat: 10.880763695280423, lon: 77.02099710702898 },
+  "KabaddaiGround": { lat: 10.880389668657942, lon: 77.02118486166002 },
+  "KabaddaiGroundEntrance": { lat: 10.880272455993063, lon: 77.02118217945099 },
+  "LBlockEntrance": { lat: 10.880289576946979, lon: 77.02150404453279 },
+  "FirstyearHostelEntrance": { lat: 10.878426021190517, lon: 77.0190015435219 },
+  "Ex13": { lat: 10.8797390719359, lon: 77.01756387948991 },
+  "Exit": { lat: 10.87982599384734, lon: 77.01730638742448 },
+  "Library": { lat: 10.880442348492323, lon: 77.0216864347458 },
+  "LibraryEntrance": { lat: 10.88041074059281, lon: 77.0217937231064 },
+  "ML5": { lat: 10.880026177546995, lon: 77.02115803956987 },
+  "OpenAuditorium": { lat: 10.879386116035082, lon: 77.02065646648408 },
+  "OpenAuditoriumEntrance": { lat: 10.87926495197279, lon: 77.020732909441 },
+  "COEEntrance": { lat: 10.879229392945154, lon: 77.0212934911251 },
+  "StoreEntrance": { lat: 10.878470140843069, lon: 77.02125325798988 },
+  "KCEParking": { lat: 10.880916466582773, lon: 77.0228558778763 },
+  "OT1": { lat: 10.880921734557322, lon: 77.02303290367128 },
+  "OT2": { lat: 10.880595119959375, lon: 77.02284783124924 },
+  "OT3": { lat: 10.880708381513715, lon: 77.02304363250734 },
+  "OT4": { lat: 10.880439714500824, lon: 77.02266544103624 },
+  "BusBay": { lat: 10.881042897946203, lon: 77.02331453561784 },
+  "PowerHose": { lat: 10.878822439326884, lon: 77.0219385623932 },
+  "GirlsHostelEntrance": { lat: 10.878195545287523, lon: 77.02301144599916 },
+  "GirlsHostel": { lat: 10.877581820014106, lon: 77.02282637357712 },
+  "JBlockHostel": { lat: 10.88014602430285, lon: 77.01857373118402 },
+  "JBlockHostelEntrance": { lat: 10.880020909556618, lon: 77.0185911655426 },
+  "SnacksBox": { lat: 10.878327245825336, lon: 77.02038019895554 },
+  "SnacksBoxEntrance": { lat: 10.878300905722428, lon: 77.02032387256624 },
+  "BusBayEntrance": { lat: 10.880790035165731, lon: 77.02312141656877 },
 };
-export const adjacency = {
-  "EX12": ["EX11", "Exit"],
-  "EX11": ["EX12", "EX10"],
+
+const rawAdjacency = {
+  "EX12": ["EX11", "Ex13"],
+  "EX11": ["EX12", "EX10", "JBlockHostelEntrance"],
   "EX10": ["EX11", "EX9"],
   "EX9": ["EX10", "EX8"],
   "EX8": ["EX9", "EX7"],
@@ -174,13 +225,10 @@ export const adjacency = {
   "AH6": ["BH1", "AH5", "AH7"],
   "AH5": ["AH6", "AH4"],
   "AH4": ["AH5", "AH3"],
-  "AH3": ["AH4", "AH1", "E14"],
-  "AH1": ["AH3", "AH2", "AcademicHall1"],
-  "AH2": ["AH1", "AcademicHall2"],
-  "E14": ["AH3", "E15", "BH3"]
-  ,
+  "AH3": ["AH4", "E14", "Academichall1Entrance"],
+  "E14": ["AH3", "E15"],
   "E15": ["E14", "E12"],
-  "E12": ["E15", "E13", "E11", "E-Block"],
+  "E12": ["E15", "E13", "E11", "EBlockEntrance"],
   "E13": ["E12", "E5"],
   "E11": ["E12", "E10"],
   "E10": ["E11", "E8"],
@@ -193,57 +241,46 @@ export const adjacency = {
   "AH8": ["AH9", "AH7"],
   "AH7": ["AH8", "AH6", "C15"],
   "C15": ["AH7", "C14"],
-  "C14": ["C15", "C13", "SnacksBox"],
-  "SnacksBox": ["C14"],
+  "C14": ["C15", "C13", "SnacksBoxEntrance"],
   "C13": ["C14", "C12"],
-  "FirstYearHostel": ["BH4"],
-  "BH4": ["FirstYearHostel", "BH3"],
+  "BH4": ["BH3", "FirstyearHostelEntrance", "BH5"],
   "TurfGround": ["EX6"],
   "C12": ["C13", "C11"],
   "C11": ["C12", "C10"],
   "C10": ["C11", "C9"],
   "C9": ["C10", "C8"],
-  "C8": ["C9", "C7", "C4"],
-  "C7": ["C8", "Cblock"],
+  "C8": ["C9", "C4", "CEntrance2"],
   "C4": ["C8", "C6"],
-  "E1": ["AH10", "E2", "R3", "BoysHostel"],
+  "E1": ["AH10", "E2", "R3", "BoysHostelEntrance"],
   "E2": ["E3", "E1"],
-  "E3": ["E4", "E9", "E2", "BoysHostel2"],
+  "E3": ["E4", "E9", "E2"],
   "E4": ["E5", "E3"],
   "E5": ["E13", "E4"],
-  "R3": ["R2", "E1", "Store"],
-  "R2": ["R1", "R3", "Auditorium"],
-  "R1": ["C6", "R2"],
-  "C6": ["C4", "FC", "F1", "R1"],
-  "FC": ["C6", "FoodCourt"],
+  "R3": ["R2", "E1", "StoreEntrance"],
+  "R2": ["R1", "R3"],
+  "R1": ["C6", "R2", "Ad1"],
+  "C6": ["C4", "F1", "R1", "FCEntrance1"],
   "F1": ["C5", "C6"],
   "C5": ["C3", "F1"],
-  "C3": ["C5", "C2", "M6", "L9"],
+  "C3": ["C5", "C2", "M6", "L10"],
   "C2": ["C3", "C1"],
   "C1": ["C2", "CL5"],
   "CL1": ["CL2", "C-Lab"],
   "CL2": ["CL3", "CL1"],
-  "CL3": ["CL4", "CL2"],
-  "CL4": ["CL5", "CL3", "OpenAuditorium", "c5"],
+  "CL3": ["CL4", "CL2", "HG1", "CEntrance3"],
+  "CL4": ["CL5", "CL3", "NewPlacementPath", "CEntrance1", "OpenAuditoriumEntrance"],
   "CL5": ["C1", "CL4"],
-  "OpenAuditorium": ["CL4"],
   "C-Lab": ["CL1"],
-  "Auditorium": ["R2"],
-  "Store": ["R3", "Ragavendra"],
-  "BoysHostel": ["E1"],
+  "Store": ["StoreEntrance", "Ragavendra"],
   "M6": ["C3", "M4"],
   "M4": ["M6", "M3", "L6"],
-  "M3": ["M4", "M1"],
-  "M1": ["M-Block", "M3", "M2"],
-  "M-Block": ["M1"],
+  "M3": ["M4", "M1", "BasketBallCourtpath", "ML5"],
+  "M1": ["M3", "M2", "MBlockEntrance", "G1", "KabaddaiGroundEntrance"],
   "FirstYearGround": ["BH3"],
   "TennisCourt": ["EX3"],
-  "E-Block": ["E12"],
-  "M2": ["M1", "L1", "Kabbadi Ground"],
-  "L1": ["M2", "LBlock", "EN5", "L2"],
-  "LBlock": ["L1"],
-  "EN5": ["L1", "Library", "EN0"],
-  "Library": ["EN5"],
+  "M2": ["M1", "L1", "KabaddaiGroundEntrance"],
+  "L1": ["M2", "EN5", "L2", "LBlockEntrance"],
+  "EN5": ["L1", "EN0", "LibraryEntrance"],
   "EN0": ["EN5", "EN1", "A1"],
   "EN1": ["EN0", "EN2", "EN6"],
   "EN2": ["EN1", "EN3"],
@@ -252,7 +289,7 @@ export const adjacency = {
   "EN6": ["EN1", "EN7"],
   "EN7": ["EN6", "EN8", "A5"],
   "EN8": ["EN7", "EN4"],
-  "Entrance": ["EN4"],
+  "Entrance": ["EN4", "OT4"],
   "L2": ["L1", "ML1", "L3"],
   "ML1": ["L2"],
   "L3": ["L2", "ML2", "L4"],
@@ -260,59 +297,131 @@ export const adjacency = {
   "L4": ["ML3", "L3", "L5"],
   "ML3": ["L4"],
   "L5": ["L4", "L6", "A3", "L7"],
-  "L6": ["L5", "ML4", "M4"],
+  "L6": ["L5", "ML4", "M4", "InsidePrakingPath"],
   "ML4": ["L6"],
-  "A3": ["L5", "A2", "ABlock"],
-  "A2": ["A3", "A1", "A4", "A11"],
+  "A3": ["L5", "A2", "AEntrance2"],
+  "A2": ["A3", "A1", "A11", "AEntrance1"],
   "A1": ["A2", "EN0"],
-  "A4": ["A2", "A5", "A11", "A13"],
+  "A4": ["A5", "A11", "A13"],
   "A5": ["A4", "EN7"],
   "L7": ["L5", "L8"],
-  "L8": ["L7", "L9", "A7"],
-  "L9": ["C3", "L8", "DBlock"],
-  "DBlock": ["L9"],
-  "L10": ["COE"],
-  "COE": ["L10"],
-  "A7": ["L8", "FC1", "A8"],
-  "FC1": ["A7", "FoodCourt"],
-  "A8": ["A7", "ChemistryLab", "A9", "ABlock"],
-  "ChemistryLab": ["A8"],
-  "A9": ["A8", "PhysicsLab", "A10"],
-  "PhysicsLab": ["A9"],
+  "L8": ["L7", "L9", "A7", "DBlockEntrance"],
+  "L9": ["L8", "DBlockEntrance", "L10"],
+  "L10": ["COEEntrance", "C3", "L9"],
+  "A7": ["L8", "A8", "FCEntrance2", "DBlockEntrance"],
+  "A8": ["A7", "A9", "AEntrance4"],
+  "A9": ["A8", "A10"],
   "A10": ["A9", "A11", "A14"],
-  "A11": ["A2", "A4", "A10", "ABlock"],
+  "A11": ["A2", "A4", "A10"],
   "A13": ["A4", "A15", "B1"],
-  "A14": ["A10", "SeminarHall", "A15"],
-  "SeminarHall": ["A14"],
-  "A15": ["A14", "A13", "NewHall"],
-  "NewHall": ["A15"],
-  "B1": ["A13", "BBlock", "B2", "B4"],
-  "BBlock": ["B1"],
+  "A14": ["A10", "A15", "Newhall2Entrance"],
+  "A15": ["A14", "A13", "NewhallEntrance1"],
+  "B1": ["A13", "B2", "B4", "BBlockEntrance"],
   "B2": ["B1", "B6"],
-  "B4": ["B1", "B3"],
-  "B3": ["B6", "B4", "GirlsHostel"],
-  "B6": ["B2", "B3"],
-  "GirlsHostel": ["B3"],
-  "ABlock": ["A8", "A11", "A17", "A3", "A18"],
-  "A17": ["ABlock"],
-  "A18": ["ABlock"],
-  "FoodCourt": ["FC1", "FC"],
-  "BH5": ["BH4", "BH6", "FirstYearGround2"],
-  "BH6": ["BH5", "FirstYearHostel"],
+  "B4": ["B1", "GirlsHostelEntrance"],
+  "B6": ["B2", "GirlsHostelEntrance"],
+  "A17": ["AEntrance3"],
+  "A18": ["AEntrance5"],
+  "BH5": ["BH4", "FirstYearGround2"],
   "FirstYearGround2": ["BH5"],
-  "Exit": ["EX12"],
-  "AcademicHall2": ["AH2"],
-  "AcademicHall1": ["AH1"],
   "Ragavendra": ["Store"],
-  "Cblock": ["C7", "c5"],
-  "c5": ["CL4", "Cblock", "NewPlacementCell"],
-  "NewPlacementCell": ["c5"],
-  "Kabbadi Ground": ["M2"],
-  "BH3": ["BH4", "BH2", "FirstYearGround", "E14"],
-  "BoysHostel2": ["E3"]
+  "BH3": ["BH4", "BH2", "FirstYearGround", "EX1"],
+  "AEntrance2": ["A3"],
+  "AEntrance3": ["A17"],
+  "AEntrance1": ["A2"],
+  "AEntrance4": ["A8"],
+  "AEntrance5": ["A18"],
+  "InsidePrakingPath": ["L6"],
+  "BasketBallCourtpath": ["M3"],
+  "HG1": ["CL3", "HG2"],
+  "HG2": ["HG1", "Hg3"],
+  "Hg3": ["HG2", "HockeyGroundPath"],
+  "HockeyGroundPath": ["Hg3"],
+  "NewPlacementPath": ["CL4"],
+  "CEntrance2": ["C8"],
+  "CEntrance1": ["CL4"],
+  "CEntrance3": ["CL3"],
+  "Academichall1Entrance": ["AH3", "AcademicHallEntrance2"],
+  "AcademicHallEntrance2": ["Academichall1Entrance"],
+  "EBlockEntrance": ["E12"],
+  "BoysHostelEntrance": ["E1"],
+  "AuditoriumEntrance": ["Ad2"],
+  "Ad1": ["R1", "Ad2"],
+  "Ad2": ["Ad1", "AuditoriumEntrance", "StoreEntrance"],
+  "FCEntrance1": ["C6"],
+  "FCEntrance2": ["A7", "PowerHose"],
+  "Newhall2Entrance": ["A14"],
+  "NewhallEntrance1": ["A15"],
+  "BBlockEntrance": ["B1"],
+  "DBlockEntrance": ["L8", "A7", "L9"],
+  "MBlockEntrance": ["M1"],
+  "G1": ["M1", "G2"],
+  "G2": ["G3", "G1"],
+  "G3": ["G4", "G2"],
+  "G4": ["G3"],
+  "KabaddaiGroundEntrance": ["M2", "M1"],
+  "LBlockEntrance": ["L1"],
+  "FirstyearHostelEntrance": ["BH4"],
+  "Ex13": ["EX12", "Exit"],
+  "Exit": ["Ex13"],
+  "LibraryEntrance": ["EN5"],
+  "ML5": ["M3"],
+  "OpenAuditoriumEntrance": ["CL4"],
+  "COEEntrance": ["L10"],
+  "StoreEntrance": ["R3", "Ad2", "Store"],
+  "KCEParking": ["OT1"],
+  "OT1": ["KCEParking", "OT3"],
+  "OT2": ["OT3", "OT4"],
+  "OT3": ["OT1", "OT2", "BusBayEntrance"],
+  "OT4": ["OT2", "Entrance"],
+  "PowerHose": ["FCEntrance2"],
+  "GirlsHostelEntrance": ["B6", "B4"],
+  "JBlockHostelEntrance": ["EX11"],
+  "SnacksBoxEntrance": ["C14"],
+  "BusBayEntrance": ["OT3"],
 };
 
-export const locationData = {
+// Entrance node mapping: maps destination IDs to their nearest routable entrance node
+const rawEntranceMap = {
+  "ABlock": "AEntrance2",
+  "BBlock": "BBlockEntrance",
+  "CBlock": "CEntrance1",
+  "DBlock": "DBlockEntrance",
+  "EBlock": "EBlockEntrance",
+  "MBlock": "MBlockEntrance",
+  "LBlock": "LBlockEntrance",
+  "Library": "LibraryEntrance",
+  "FoodCourt": "FCEntrance1",
+  "Canteen": "FCEntrance1",
+  "Auditorium": "AuditoriumEntrance",
+  "OpenAuditorium": "OpenAuditoriumEntrance",
+  "SnacksBox": "SnacksBoxEntrance",
+  "COE": "COEEntrance",
+  "NewPlacementCell": "NewPlacementPath",
+  "GirlsHostel": "GirlsHostelEntrance",
+  "BoysHostel": "BoysHostelEntrance",
+  "KabaddaiGround": "KabaddaiGroundEntrance",
+  "AcademicHall1": "Academichall1Entrance",
+  "AcademicHall2": "AcademicHallEntrance2",
+  "NewHall": "NewhallEntrance1",
+  "SeminarHall": "Newhall2Entrance",
+  "JBlockHostel": "JBlockHostelEntrance",
+  "FirstYearHostel": "FirstyearHostelEntrance",
+  "BasketBallCourt": "BasketBallCourtpath",
+  "HockeyGround": "HockeyGroundPath",
+  "BusBay": "BusBayEntrance",
+  "Newhall1": "NewhallEntrance1",
+  "NewHall2": "Newhall2Entrance",
+  "InsidePraking": "InsidePrakingPath",
+};
+
+/**
+ * Resolves a destination ID to its nearest routable entrance node.
+ * - If the destination has a mapped entrance, returns that entrance node.
+ * - If the destination itself has adjacency (is directly routable), returns itself.
+ * - Fallback: returns the destination ID as-is.
+ */
+const rawLocationData = {
   "ABlock": {
     id: "ABlock",
     name: "Block A",
@@ -337,8 +446,8 @@ export const locationData = {
     departments: ["Mechanical", "Civil"],
     indoorLocations: []
   },
-  "Cblock": {
-    id: "Cblock",
+  "CBlock": {
+    id: "CBlock",
     name: "Block C",
     category: "block",
     opens: 8,
@@ -361,8 +470,8 @@ export const locationData = {
     departments: ["Electrical", "Instrumentation"],
     indoorLocations: []
   },
-  "E-Block": {
-    id: "E-Block",
+  "EBlock": {
+    id: "EBlock",
     name: "Block E",
     category: "block",
     opens: 8,
@@ -373,8 +482,8 @@ export const locationData = {
     departments: ["Engineering"],
     indoorLocations: []
   },
-  "M-Block": {
-    id: "M-Block",
+  "MBlock": {
+    id: "MBlock",
     name: "Block M",
     category: "block",
     opens: 8,
@@ -383,6 +492,17 @@ export const locationData = {
     description: "Multi-purpose academic block",
     facilities: ["Classrooms", "Labs", "Faculty Rooms"],
     departments: ["Multiple Departments"],
+    indoorLocations: []
+  },
+  "LBlock": {
+    id: "LBlock",
+    name: "Block L",
+    category: "block",
+    opens: 8,
+    closes: 17,
+    type: "destination",
+    description: "Academic block with classrooms and labs",
+    facilities: ["Classrooms", "Labs"],
     indoorLocations: []
   },
   "Library": {
@@ -451,9 +571,33 @@ export const locationData = {
     facilities: ["Open Stage", "Seating Area"],
     indoorLocations: []
   },
-  "AcademicHall1": { id: "AcademicHall1", name: "Academic Hall 1", category: "hall", opens: 9, closes: 17, type: "destination" },
-  "AcademicHall2": { id: "AcademicHall2", name: "Academic Hall 2", category: "hall", opens: 9, closes: 17, type: "destination" },
-  "NewHall": { id: "NewHall", name: "New Hall", category: "hall", opens: 9, closes: 17, type: "destination" },
+  "AcademicHall1": {
+    id: "AcademicHall1",
+    name: "Academic Hall 1",
+    category: "hall",
+    opens: 9,
+    closes: 17,
+    type: "destination",
+    indoorLocations: []
+  },
+  "AcademicHall2": {
+    id: "AcademicHall2",
+    name: "Academic Hall 2",
+    category: "hall",
+    opens: 9,
+    closes: 17,
+    type: "destination",
+    indoorLocations: []
+  },
+  "NewHall": {
+    id: "NewHall",
+    name: "New Hall",
+    category: "hall",
+    opens: 9,
+    closes: 17,
+    type: "destination",
+    indoorLocations: []
+  },
   "SeminarHall": {
     id: "SeminarHall",
     name: "Seminar Hall",
@@ -476,8 +620,8 @@ export const locationData = {
     facilities: ["Turf Field", "Floodlights"],
     indoorLocations: []
   },
-  "Kabbadi Ground": {
-    id: "Kabbadi Ground",
+  "KabaddaiGround": {
+    id: "KabaddaiGround",
     name: "Kabaddi Ground",
     category: "sport",
     opens: 6,
@@ -496,6 +640,28 @@ export const locationData = {
     type: "destination",
     description: "Tennis court for students and staff",
     facilities: ["Tennis Court", "Equipment Storage"],
+    indoorLocations: []
+  },
+  "BasketBallCourt": {
+    id: "BasketBallCourt",
+    name: "Basketball Court",
+    category: "sport",
+    opens: 6,
+    closes: 20,
+    type: "destination",
+    description: "Basketball court for students and staff",
+    facilities: ["Court", "Hoops"],
+    indoorLocations: []
+  },
+  "HockeyGround": {
+    id: "HockeyGround",
+    name: "Hockey Ground",
+    category: "sport",
+    opens: 6,
+    closes: 20,
+    type: "destination",
+    description: "Hockey ground for practice and matches",
+    facilities: ["Sports Field"],
     indoorLocations: []
   },
   "GirlsHostel": {
@@ -520,28 +686,44 @@ export const locationData = {
     facilities: ["Rooms", "Common Areas", "Mess"],
     indoorLocations: []
   },
-  "Entrance": { id: "Entrance", name: "Main Entrance", category: "other", opens: 0, closes: 24, type: "destination" },
-  "Exit": { id: "Exit", name: "Exit Gate", category: "other", opens: 0, closes: 24, type: "destination" },
-  "ChemistryLab": {
-    id: "ChemistryLab",
-    name: "Chemistry Lab",
-    category: "lab",
-    opens: 9,
-    closes: 17,
+  "FirstYearHostel": {
+    id: "FirstYearHostel",
+    name: "First Year Hostel",
+    category: "hostel",
+    opens: 0,
+    closes: 24,
     type: "destination",
-    description: "Chemistry laboratory with modern equipment",
-    facilities: ["Lab Equipment", "Chemical Storage"],
+    description: "Residential facility for first year students",
+    facilities: ["Rooms", "Common Areas"],
     indoorLocations: []
   },
-  "PhysicsLab": {
-    id: "PhysicsLab",
-    name: "Physics Lab",
-    category: "lab",
-    opens: 9,
-    closes: 17,
+  "JBlockHostel": {
+    id: "JBlockHostel",
+    name: "J Block Hostel",
+    category: "hostel",
+    opens: 0,
+    closes: 24,
     type: "destination",
-    description: "Physics laboratory for experiments and research",
-    facilities: ["Lab Equipment", "Instruments"],
+    description: "J Block residential hostel",
+    facilities: ["Rooms", "Common Areas"],
+    indoorLocations: []
+  },
+  "Entrance": {
+    id: "Entrance",
+    name: "Main Entrance",
+    category: "other",
+    opens: 0,
+    closes: 24,
+    type: "destination",
+    indoorLocations: []
+  },
+  "Exit": {
+    id: "Exit",
+    name: "Exit Gate",
+    category: "other",
+    opens: 0,
+    closes: 24,
+    type: "destination",
     indoorLocations: []
   },
   "C-Lab": {
@@ -577,6 +759,162 @@ export const locationData = {
     facilities: ["Exam Records", "Administration"],
     indoorLocations: []
   },
+  "Store": {
+    id: "Store",
+    name: "Store",
+    category: "other",
+    opens: 9,
+    closes: 17,
+    type: "destination",
+    description: "Campus store",
+    facilities: ["Stationery", "Supplies"],
+    indoorLocations: []
+  },
+  "Ragavendra": {
+    id: "Ragavendra",
+    name: "Ragavendra",
+    category: "other",
+    opens: 9,
+    closes: 17,
+    type: "destination",
+    description: "Ragavendra store",
+    indoorLocations: []
+  },
+  "KCEParking": {
+    id: "KCEParking",
+    name: "KCE Parking",
+    category: "other",
+    opens: 0,
+    closes: 24,
+    type: "destination",
+    description: "Campus parking area",
+    indoorLocations: []
+  },
+  "BusBay": {
+    id: "BusBay",
+    name: "Bus Bay",
+    category: "other",
+    opens: 0,
+    closes: 24,
+    type: "destination",
+    description: "Campus bus stop and bay",
+    indoorLocations: []
+  },
+  "PowerHose": {
+    id: "PowerHose",
+    name: "Power House",
+    category: "other",
+    opens: 0,
+    closes: 24,
+    type: "destination",
+    description: "Campus power distribution facility",
+    indoorLocations: []
+  },
   // Merge indoor locations (rooms, labs, halls, faculty rooms)
   ...indoorLocationData
+};
+
+// Initialize dynamic service with static defaults
+campusDataService.init({
+  nodes: rawNodes,
+  adjacency: rawAdjacency,
+  locationData: rawLocationData,
+  ENTRANCE_MAP: rawEntranceMap
+});
+
+// Create dynamic proxies so existing code and tests automatically receive live updates
+export const nodes = new Proxy(rawNodes, {
+  get(target, prop) {
+    if (prop === '__isProxy') return true;
+    const dynamic = campusDataService.getNodes();
+    return (dynamic && prop in dynamic) ? dynamic[prop] : target[prop];
+  },
+  has(target, prop) {
+    const dynamic = campusDataService.getNodes();
+    return (dynamic && prop in dynamic) || prop in target;
+  },
+  ownKeys() {
+    const dynamic = campusDataService.getNodes();
+    return dynamic ? Reflect.ownKeys(dynamic) : Reflect.ownKeys(rawNodes);
+  },
+  getOwnPropertyDescriptor(target, prop) {
+    const dynamic = campusDataService.getNodes();
+    if (dynamic && prop in dynamic) {
+      return { value: dynamic[prop], enumerable: true, configurable: true, writable: true };
+    }
+    return Reflect.getOwnPropertyDescriptor(target, prop);
+  }
+});
+
+export const adjacency = new Proxy(rawAdjacency, {
+  get(target, prop) {
+    if (prop === '__isProxy') return true;
+    const dynamic = campusDataService.getAdjacency();
+    return (dynamic && prop in dynamic) ? dynamic[prop] : target[prop];
+  },
+  has(target, prop) {
+    const dynamic = campusDataService.getAdjacency();
+    return (dynamic && prop in dynamic) || prop in target;
+  },
+  ownKeys() {
+    const dynamic = campusDataService.getAdjacency();
+    return dynamic ? Reflect.ownKeys(dynamic) : Reflect.ownKeys(rawAdjacency);
+  },
+  getOwnPropertyDescriptor(target, prop) {
+    const dynamic = campusDataService.getAdjacency();
+    if (dynamic && prop in dynamic) {
+      return { value: dynamic[prop], enumerable: true, configurable: true, writable: true };
+    }
+    return Reflect.getOwnPropertyDescriptor(target, prop);
+  }
+});
+
+export const locationData = new Proxy(rawLocationData, {
+  get(target, prop) {
+    if (prop === '__isProxy') return true;
+    const dynamic = campusDataService.getLocationData();
+    return (dynamic && prop in dynamic) ? dynamic[prop] : target[prop];
+  },
+  has(target, prop) {
+    const dynamic = campusDataService.getLocationData();
+    return (dynamic && prop in dynamic) || prop in target;
+  },
+  ownKeys() {
+    const dynamic = campusDataService.getLocationData();
+    return dynamic ? Reflect.ownKeys(dynamic) : Reflect.ownKeys(rawLocationData);
+  },
+  getOwnPropertyDescriptor(target, prop) {
+    const dynamic = campusDataService.getLocationData();
+    if (dynamic && prop in dynamic) {
+      return { value: dynamic[prop], enumerable: true, configurable: true, writable: true };
+    }
+    return Reflect.getOwnPropertyDescriptor(target, prop);
+  }
+});
+
+export const ENTRANCE_MAP = new Proxy(rawEntranceMap, {
+  get(target, prop) {
+    if (prop === '__isProxy') return true;
+    const dynamic = campusDataService.getEntranceMap();
+    return (dynamic && prop in dynamic) ? dynamic[prop] : target[prop];
+  },
+  has(target, prop) {
+    const dynamic = campusDataService.getEntranceMap();
+    return (dynamic && prop in dynamic) || prop in target;
+  },
+  ownKeys() {
+    const dynamic = campusDataService.getEntranceMap();
+    return dynamic ? Reflect.ownKeys(dynamic) : Reflect.ownKeys(rawEntranceMap);
+  },
+  getOwnPropertyDescriptor(target, prop) {
+    const dynamic = campusDataService.getEntranceMap();
+    if (dynamic && prop in dynamic) {
+      return { value: dynamic[prop], enumerable: true, configurable: true, writable: true };
+    }
+    return Reflect.getOwnPropertyDescriptor(target, prop);
+  }
+});
+
+export const getEntranceNode = (destId) => {
+  return campusDataService.getEntranceNode(destId);
 };

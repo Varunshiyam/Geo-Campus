@@ -1,4 +1,4 @@
-import { locationData, nodes, adjacency } from './data';
+import { locationData, nodes, adjacency, ENTRANCE_MAP } from './data';
 
 // Helper function to get location data with coordinates
 export const getLocationWithCoords = (id) => {
@@ -33,7 +33,7 @@ export const validateData = () => {
     });
 
     Object.keys(nodes).forEach(id => {
-        if (locationData[id] && !adjacency[id]) {
+        if (locationData[id] && !adjacency[id] && !ENTRANCE_MAP[id]) {
             console.warn(`Node ${id} has no adjacency data`);
         }
     });

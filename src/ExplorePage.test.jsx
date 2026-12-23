@@ -19,9 +19,12 @@ vi.mock('leaflet', () => {
         default: {
             divIcon: vi.fn((opts) => opts),
             marker: vi.fn(() => mockMarkerInstance),
+            icon: vi.fn((opts) => opts),
         }
     };
 });
+
+vi.mock('leaflet-rotate', () => ({}));
 
 // Mock react-router
 vi.mock('react-router-dom', async (importOriginal) => {
@@ -42,6 +45,14 @@ describe('ExplorePage Zoom Scaling', () => {
 
         globalThis.navigator = {
             geolocation: {
+                getCurrentPosition: vi.fn((success) => {
+                    success({
+                        coords: {
+                            latitude: 10.8772,
+                            longitude: 77.0218
+                        }
+                    });
+                }),
                 watchPosition: vi.fn(),
                 clearWatch: vi.fn()
             }

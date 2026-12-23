@@ -6,6 +6,7 @@ import MapPage from "./MapPage";
 import CategoriesPage from "./CategoriesPage";
 import CampusMap from "./CampusMap";
 import ExplorePage from "./ExplorePage";
+import AdminPortal from "./pages/admin/AdminPortal";
 import PageTransition from "./components/PageTransition";
 import { MapProvider } from "./components/MapProvider";
 
@@ -22,6 +23,8 @@ function App() {
           <Route path="/categories" element={<PageTransition><CategoriesPage /></PageTransition>} />
           <Route path="/map" element={<PageTransition><CampusMap /></PageTransition>} />
           <Route path="/explore" element={<PageTransition><ExplorePage /></PageTransition>} />
+          <Route path="/admin" element={<PageTransition><AdminPortal /></PageTransition>} />
+          <Route path="/admin/*" element={<PageTransition><AdminPortal /></PageTransition>} />
         </Routes>
       </AnimatePresence>
     </MapProvider>

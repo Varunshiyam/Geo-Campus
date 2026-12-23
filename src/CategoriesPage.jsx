@@ -65,10 +65,10 @@ const FILTERS = [
 const BLOCK_THEMES = {
   'ABlock': { label: 'A-Block', color: '#D4AF37', bg: 'rgba(212, 175, 55, 0.15)', cardBg: 'rgba(212, 175, 55, 0.03)' },
   'BBlock': { label: 'B-Block', color: '#B76E79', bg: 'rgba(183, 110, 121, 0.15)', cardBg: 'rgba(183, 110, 121, 0.03)' },
-  'Cblock': { label: 'C-Block', color: '#E5E4E2', bg: 'rgba(229, 228, 226, 0.15)', cardBg: 'rgba(229, 228, 226, 0.03)' },
+  'CBlock': { label: 'C-Block', color: '#E5E4E2', bg: 'rgba(229, 228, 226, 0.15)', cardBg: 'rgba(229, 228, 226, 0.03)' },
   'DBlock': { label: 'D-Block', color: '#CD7F32', bg: 'rgba(205, 127, 50, 0.15)', cardBg: 'rgba(205, 127, 50, 0.03)' },
-  'E-Block': { label: 'E-Block', color: '#C0C0C0', bg: 'rgba(192, 192, 192, 0.15)', cardBg: 'rgba(192, 192, 192, 0.03)' },
-  'M-Block': { label: 'M-Block', color: '#B08D57', bg: 'rgba(176, 141, 87, 0.15)', cardBg: 'rgba(176, 141, 87, 0.03)' },
+  'EBlock': { label: 'E-Block', color: '#C0C0C0', bg: 'rgba(192, 192, 192, 0.15)', cardBg: 'rgba(192, 192, 192, 0.03)' },
+  'MBlock': { label: 'M-Block', color: '#B08D57', bg: 'rgba(176, 141, 87, 0.15)', cardBg: 'rgba(176, 141, 87, 0.03)' },
   'default': { label: 'General - GL', color: '#8e8e93', bg: 'rgba(142, 142, 147, 0.15)', cardBg: 'rgba(255, 255, 255, 0.02)' }
 };
 

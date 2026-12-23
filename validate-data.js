@@ -4,7 +4,7 @@
 console.log('=== Data Validation ===');
 
 // Import the data
-import { nodes, adjacency, locationData } from './data.js';
+import { nodes, adjacency, locationData, ENTRANCE_MAP } from './data.js';
 
 // Check each locationData entry
 const missingInNodes = [];
@@ -14,7 +14,7 @@ Object.keys(locationData).forEach(id => {
     if (!nodes[id]) {
         missingInNodes.push(id);
     }
-    if (!adjacency[id]) {
+    if (!adjacency[id] && !ENTRANCE_MAP[id]) {
         missingInAdjacency.push(id);
     }
 });

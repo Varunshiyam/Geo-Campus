@@ -61,9 +61,19 @@ vi.mock('leaflet', () => {
     };
 });
 
+vi.mock('leaflet-rotate', () => ({}));
+
 Object.defineProperty(globalThis, 'navigator', {
     value: {
         geolocation: {
+            getCurrentPosition: vi.fn((success) => {
+                success({
+                    coords: {
+                        latitude: 10.8772,
+                        longitude: 77.0218
+                    }
+                });
+            }),
             watchPosition: vi.fn(),
             clearWatch: vi.fn()
         }
